@@ -1,0 +1,3 @@
+Chat messages are passed from the user's client (`public/client.js`) to the server (`server.js`), where they are de-identified (`aliasToID()`) and stored (`db.chats.insert`). They are then sent out to each relevant user (`socket.broadcast.to()`) with adjusted identities (`idToAlias()`).
+
+On the client, messages are submitted with `sendMessage()` which sends a socket message, and received with a socket and then sent to `addChatMessage()`, which renders the message.
