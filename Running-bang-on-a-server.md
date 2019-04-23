@@ -19,7 +19,7 @@ or `mosh`:
 ```PowerShell
 nohup node server.js >> bangLog.log 2>&1 &
 ```
-This command lets you run the server without staying connected and watching it closely. You can store the log elsewhere by changing that part of the command.
+This command lets you run the server without staying connected and watching it closely. You can store the log elsewhere by changing that part of the command. Alternatively you may use a [[cron script|Cron-scripting-Bang]] to schedule future runs of bang.
 
 7. Watch the log as it runs with `tail -f status.log`
 8. If you need to cancel the hit:
