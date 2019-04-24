@@ -6,7 +6,7 @@ On our production servers, launching Bang with a conscript for a particular port
 31 14,17,20 * * * cd bang && /usr/bin/node server.js --port=3001 --url=https://c01.dmorina.com/ --condition=treatment >> c01.log 2>&1
 ```
 The first two lines kill a previous run, to make sure that the next one doesn't clash on the port.
-The second two lines launch bang at the target port. Notice that one "kill" line and one "run" line are paired, where the "kill" command is run 1 minutes before the "run" command.
+The second two lines launch bang at the target port. Notice that one "kill" line and one "run" line are paired, where the "kill" command is run 1 minute before the "run" command.
 
 Each line of the cron commands has several components we use ([more about cron](https://en.wikipedia.org/wiki/Cron)), in the following format:
 
