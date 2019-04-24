@@ -8,15 +8,14 @@ On our production servers, launching Bang with a conscript for a particular port
 The first two lines kill a previous run, to make sure that the next one doesn't clash on the port.
 The second two lines launch bang at the target port. 
 
-The commands are broken down in the following way: 
+These cron commands have several components we use ([more about cron](https://en.wikipedia.org/wiki/Cron)): 
 
 1. `minute`
 2. `hour` in [UTC](https://time.is/compare/UTC) (a comma list in this case to represent several times to run)
-3. `other timing` e.g., day etc. (we don't use these so `*` indicates all for that time block)
+3. `other timing` day of the month, month of the year and day of the week (we don't use these so `*` indicates all for that time block)
 4. commands separated by `&&`
-    1. One moves into the correct folder.
-    2. Another runs the current process, e.g., `kill` or `node`. In both those cases, we also send the output to a log file, which is what the `>> c01.log 2>&1` is doing. 
-
+    1. We move into the correct folder, e.g., `cd bang`
+    2. Then we run the current process, e.g., `kill` or `node`. In both these cases, we also send the output to a log file, which is what the `>> c01.log 2>&1` is doing. 
 
 Edit these lines to match the target url (`c01-c09`), port (`3001-3009`), and flags, e.g., `--condition=treatment`. Also be sure not to overlap timing with other ports. For the most part, the timing in the existing script on the server should be good.
 
