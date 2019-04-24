@@ -17,6 +17,6 @@ These cron commands have several components we use ([more about cron](https://en
     1. We move into the correct folder, e.g., `cd bang`
     2. Then we run the current process, e.g., `kill` or `node`. In both these cases, we also send the output to a log file, which is what the `>> c01.log 2>&1` is doing. 
 
-Edit these lines to match the target url (`c01-c09`), port (`3001-3009`), and flags, e.g., `--condition=treatment`. Also be sure not to overlap timing with other ports. For the most part, the timing in the existing script on the server should be good.
+Edit the cron to target the correct url (`c01-c09`), port (`3001-3009`), and flags, e.g., `--condition=treatment`. Also be sure not to overlap timing with other ports. For the most part, the timing in the existing script on the server should be good.
 
 Running `crontab -e` in the shell provides a vim environment to edit the script, saving the session will update the cron scripts and they will be immediately active.
