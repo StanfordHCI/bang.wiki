@@ -11,7 +11,7 @@ The second two lines launch bang at the target port.
 The commands are broken down in the following way: 
 
 1. `minute`
-2. `hour` in UTC (a comma list in this case to represent several times to run)
+2. `hour` in [UTC](https://time.is/compare/UTC) (a comma list in this case to represent several times to run)
 3. `other timing` e.g., day etc. (we don't use these so `*` indicates all for that time block)
 4. commands separated by `&&`
     1. One moves into the correct folder.
