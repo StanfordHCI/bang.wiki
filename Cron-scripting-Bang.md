@@ -12,7 +12,7 @@ The commands are broken down in the following way:
 
 1. `minute`
 2. `hour` (a comma list in this case)
-3. `other timing` (we don't use these so `*` for each)
+3. `other timing` e.g., day etc. (we don't use these so `*` indicates all for that time block)
 4. commands separated by `&&`
     1. One moves into the correct folder.
     2. Another runs the current process, e.g., `kill` or `node`. In both those cases, we also send the output to a log file, which is what the `>> c01.log 2>&1` is doing. 
