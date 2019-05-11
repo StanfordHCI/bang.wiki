@@ -9,7 +9,7 @@ TEAM_SIZE=4
 ROUND_MINUTES=10
 ```
 3. Start the server by running `node built/server.js`. 
-4. See it in action at: http://127.0.0.1:3000/?test
+4. See it in action at: http://localhost:3000/?test
 
 ### Unpacking the settings
 1. `RUNNING_LIVE` is a Boolean. `TRUE` means you will use your actual MTURK money and workers will actually be able take assignments of your HIT. Only set it to `TRUE` when you have double checked that everything works with it `FALSE`. `FALSE` uses the sandbox which means you won't spend money, and you won't anger workers if things aren't working.
