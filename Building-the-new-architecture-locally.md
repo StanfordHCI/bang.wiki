@@ -2,7 +2,7 @@
 
 1. Make sure that you have the repository clone. If you don't, open up terminal and run 
 `git clone https://github.com/StanfordHCI/bang.git`
-2. Switch to the newarch branch and then run `npm install` in the github directory to get all the dependencies. If you don't have typescript, run `npm i typescript` 
+2. Switch to the newarch branch and then run `npm install` in the github directory to get all the dependencies. If you don't have typescript, run `npm i typescript` and then run `tsc`
 3. Make sure you're set up to use the MTurk API. 
 4. Create a `.env` folder by running `echo >> .env`
 5. Open the .env folder and input the following content: 
@@ -45,6 +45,7 @@ MTURK_NOTIFY_ID - special mturk worker-user for notifications about experiment.
 4. Once all the users have joined the waiting room, it will prompt each user to begin the task. 
 
 ## Tips
+* If you don't have a built folder or a built/index.js pathway, it is because you haven't run `tsc` or don't have typescript installed. Install typescript by running `npm i typescript`
 * If you're seeing _Wrong Credentials_, you may want to check your local storage and see if the keys are correct. 
 * If you're getting a MongoConnection error when you run `node built/index.js`, you're not connected to MongoDB. You may have to check your MONGO_URI and the user you created in the database. 
 * Make sure your ADMIN-TOKEN in the .env folder is **identical** to the bang-admin-token.
