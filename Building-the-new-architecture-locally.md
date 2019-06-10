@@ -49,3 +49,10 @@ MTURK_NOTIFY_ID - special mturk worker-user for notifications about experiment.
 * If you're seeing _Wrong Credentials_, you may want to check your local storage and see if the keys are correct. 
 * If you're getting a MongoConnection error when you run `node built/index.js`, you're not connected to MongoDB. You may have to check your MONGO_URI and the user you created in the database. 
 * Make sure your ADMIN-TOKEN in the .env folder is **identical** to the bang-admin-token.
+
+***
+
+### Reflections on getting things to work
+* Ask lots of questions! It was really difficult for me to understand what a template or a batch was, or even why we needed bang-token or bang-admin-token.
+* Take note of buggy things that bother you. (For ex, the survey after each task is auto-timed and may go into the next task without letting you finish)
+* Have to run three different windows, Mongo, Backend (node), and the front end (npm run)
