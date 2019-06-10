@@ -36,7 +36,7 @@ MTURK_NOTIFY_ID - special mturk worker-user for notifications about experiment.
 10. To start the server, run `npm run start-front` (port 3000)
 11. Once you've run the server, you'll need to add keys to the local storage of the page. Right click to inspect the page > Application > Local Storage and add the keys given to you by Mark. 
 
-##Running local experiments
+### Running local experiments
 1. Now that you're set up, create a [template](http://localhost:3000/templates).
 2. Once you've created a template, view the saved template in the [batches](http://localhost:3000/templates). 
 3. The [waiting room](http://localhost:3000/waiting) will say that it is waiting on `n` users, depending on the TEAM_SIZE.
