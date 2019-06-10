@@ -35,3 +35,8 @@ MTURK_NOTIFY_ID - special mturk worker-user for notifications about experiment.
 9. Then, connect the backend server (port 3001), by running `node built/index.js`
 10. To start the server, run `npm run start-front` (port 3000)
 11. Once you've run the server, you'll need to add keys to the local storage of the page. Right click to inspect the page > Application > Local Storage and add the keys given to you by Mark. 
+
+## Tips
+- If you're seeing _Wrong Credentials_, you may want to check your local storage and see if the keys are correct. 
+- If you're getting a MongoConnection error when you run `node built/index.js`, you're not connected to MongoDB. You may have to check your MONGO_URI and the user you created in the database. 
+– Make sure your **ADMIN-TOKEN** in the .env folder is identical to the **bang-admin-token.** 
