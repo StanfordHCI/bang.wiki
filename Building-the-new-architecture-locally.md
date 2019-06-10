@@ -7,7 +7,7 @@
 4. Create a `.env` folder by running `echo >> .env`
 5. Open the .env folder and input the following content: 
 
-***
+`
 AWS_ID=YOUR_AWS_MTURK_ID
 AWS_KEY=YOUR_AWS_MTURK_KEY
 TEAM_SIZE=2
@@ -24,4 +24,5 @@ HIT_URL=http://localhost:3000/ or https://bang-dev.deliveryweb.ru/, url for mtur
 MTURK_MODE=off/test/prod ; DANGEROUS: if 'prod', it uses real mturk account; if no - sandbox, if 'off' - work without mturk.
 MTURK_NOTIFY_ID - special mturk worker-user for notifications about experiment.
 
-***
+
+`
