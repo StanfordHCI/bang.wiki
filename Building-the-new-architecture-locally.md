@@ -36,6 +36,14 @@ MTURK_NOTIFY_ID - special mturk worker-user for notifications about experiment.
 10. To start the server, run `npm run start-front` (port 3000)
 11. Once you've run the server, you'll need to add keys to the local storage of the page. Right click to inspect the page > Application > Local Storage and add the keys given to you by Mark. 
 
+##Running local experiments
+1. Now that you're set up, create a [template](http://localhost:3000/templates).
+2. Once you've created a template, view the saved template in the [batches](http://localhost:3000/templates). 
+3. The [waiting room](http://localhost:3000/waiting) will say that it is waiting on `n` users, depending on the TEAM_SIZE.
+* To fake users, open up a private or incognito window with the url: http://localhost:3000/workerId=XXXX&assignmentId=test. Replace 'XXXX' with tokens ranging from 2001 to 2016. You can check if it is a different user by opening the local storage's bang-token, which should represent the XXXX digit you chose. 
+* Check the waiting room to make sure Bang is recognizing each open window as a different user. 
+4. Once all the users have joined the waiting room, it will prompt each user to begin the task. 
+
 ## Tips
 * If you're seeing _Wrong Credentials_, you may want to check your local storage and see if the keys are correct. 
 * If you're getting a MongoConnection error when you run `node built/index.js`, you're not connected to MongoDB. You may have to check your MONGO_URI and the user you created in the database. 
