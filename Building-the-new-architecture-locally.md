@@ -5,7 +5,7 @@
 2. Switch to the newarch branch and then run `npm install` in the github directory to get all the dependencies. If you don't have typescript, run `npm i typescript` and then run `tsc`
 3. Make sure you're set up to use the MTurk API. 
 4. Create a `.env` document by running `echo >> .env`
-5. Open the .env document and input the following content: 
+5. Open the `.env` document and input the following content: 
 
 ```PowerShell
 AWS_ID=YOUR_AWS_MTURK_ID
