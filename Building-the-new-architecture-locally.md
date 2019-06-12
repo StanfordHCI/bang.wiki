@@ -30,6 +30,8 @@ MTURK_NOTIFY_ID - special mturk worker-user for notifications about experiment.
 - Once you're done installing MongoDB, it's time to connect a mongo shell. Open a new tab and run `mongo` on the terminal. 
 - When you're in the shell, create a [database](https://www.tutorialspoint.com/mongodb/mongodb_create_database.htm)
 – then, add a [user](https://docs.mongodb.com/manual/reference/method/db.createUser/) to the database. Make sure you set a simple username and pwd because you'll be using it in your .env file.
+- Sample code for adding a user:
+> `db.createUser({user: "accountUser",pwd: "password",roles: [ "dbAdmin" ]})`
 7. Open your .env file and change the MONGO_URI to `mongodb://user_name:password@localhost/name_of_db_you_created`
 8. Build the front-end interface in production mode by running `npm run build-front.` This will create the built folder.
 9. Then, connect the backend server (port 3001), by running `node built/index.js`
