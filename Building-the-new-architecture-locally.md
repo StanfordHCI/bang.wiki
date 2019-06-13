@@ -36,7 +36,9 @@ MTURK_NOTIFY_ID - special mturk worker-user for notifications about experiment.
 8. Build the front-end interface in production mode by running `npm run build-front.` This will create the built folder.
 9. Then, connect the backend server (port 3001), by running `node built/index.js`
 10. To start the server, run `npm run start-front` (port 3000)
-11. Once you've run the server, you'll need to add keys to the local storage of the page. Right click to inspect the page > Application > Local Storage and add the keys given to you by Mark. 
+11. Once you've run the server, you'll need to add keys to the local storage of the page. Right click to inspect the page > Application > Local Storage and add the keys given to you by Mark.
+- Note that to add the keys, you can also use the following in the Console (after inspecting the page):
+> localStorage.SetItem("key", "value");
 
 ### Running local experiments
 1. Now that you're set up, create a [template](http://localhost:3000/templates).
