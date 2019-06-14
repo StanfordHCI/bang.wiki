@@ -79,11 +79,11 @@ NOTE: This section assumes that you have already completed the "Getting Started"
 1. Now that you're set up, create a [template](http://localhost:3000/templates). This template reflects the kind of experiment that you want to run.
 2. Once you've created a template, create a [batch](http://localhost:3000/templates) with your template. You can choose masked (users will work together again without knowing it) or unmasked (users will be told that they are working with the same team as a previous round).
 3. Now that there is a batch, you need to add users. When you open a tab as a user, the [waiting room](http://localhost:3000/waiting) will say that it is waiting on `n` users, depending on the TEAM_SIZE.
-- There are two ways to add users. If you followed the optional instructions to automatically create 16 users: 
+- There are two ways to add users. **If you followed the optional instructions to automatically create 16 users**: 
 * Go to the [users](http://localhost:3000/users) tab. Here, you should expect to see a list of 16 users, in a table that presents 16 unique URL's.
 * Open a private/incognito window with each of the URL's displayed in the table. Each time you open a tab, the number of users the waiting room is waiting on should decrease by 1.
-- If you did not follow the optional instructions: 
-*Open up a private or incognito window with the url: `http://localhost:3000/workerId=XXXX&assignmentId=test`. Replace 'XXXX' with tokens ranging from 2001 to 2016. You can check if it is a different user by opening the local storage's bang-token, which should represent the XXXX digit you chose. 
+- **If you did not follow the optional instructions**: 
+* Open up a private or incognito window with the url: `http://localhost:3000/workerId=XXXX&assignmentId=test`. Replace 'XXXX' with tokens ranging from 2001 to 2016. You can check if it is a different user by opening the local storage's bang-token, which should represent the XXXX digit you chose. 
 - Check the waiting room to make sure Bang is recognizing each open window as a different user. 
 4. Once all the users have joined the waiting room, it will prompt each user to begin the task. 
 
