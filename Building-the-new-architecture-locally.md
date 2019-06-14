@@ -1,10 +1,14 @@
 ### Getting started
 
-1. Make sure that you have the repository clone. If you don't, open up terminal and run 
+1. Make sure that you have the repository cloned. If you don't, open up terminal and run 
 `git clone https://github.com/StanfordHCI/bang.git`
-2. Switch to the newarch branch and then run `npm install` in the github directory to get all the dependencies. If you don't have typescript, run `npm i typescript` and then run `tsc`
-3. Make sure you're set up to use the MTurk API. 
-4. Create a `.env` document by running `echo >> .env`
+2. Switch to the `newarch branch` and then run `npm install` in the github directory to get all the dependencies. If you don't have typescript, run `npm i typescript` and then run `tsc` 
+- **Running `tsc` is very important. You should do this EVERY TIME YOU `git pull`.** The purpose of `tsc` is to build generated .js files. These files need to be kept up to date with the code in the branch.
+- You can run `tsc` standalone, or use the (equivalent) alternative: 
+> `tsc -p tsconfg.json`
+- You may find that `tsc`'s output hangs after `Watching for file changes.` This does not affect the system, and you can Ctrl+C to exit if it hangs after this line. 
+3. Make sure you're set up to use the [MTurk API](https://docs.aws.amazon.com/AWSMechTurk/latest/AWSMturkAPI/Welcome.html), or otherwise obtain AWS keys. This will be important for getting authentication to launch the task on MTurk. 
+4. Create a `.env` document by running `echo >> .env` **The `.env` is important because it sets up the parameters and authentication.** Pay special attention to the `ADMIN_TOKEN` token field; this will be relevant later in the setup process.
 5. Open the `.env` document and input the following content: 
 
 ```PowerShell
@@ -29,6 +33,8 @@ MTURK_NOTIFY_ID - special mturk worker-user for notifications about experiment.
 - To set up the MongoDB, install [MongoDB](https://docs.mongodb.com/manual/tutorial/install-mongodb-on-os-x/) on the terminal.
 - Once you're done installing MongoDB, it's time to connect a mongo shell. Open a new tab and run `mongo` on the terminal. 
 - When you're in the shell, create a [database](https://www.tutorialspoint.com/mongodb/mongodb_create_database.htm)
+- Sample code for adding a user:
+> `use [name of your database]`
 – then, add a [user](https://docs.mongodb.com/manual/reference/method/db.createUser/) to the database. Make sure you set a simple username and pwd because you'll be using it in your .env file.
 - Sample code for adding a user:
 > `db.createUser({user: "accountUser",pwd: "password",roles: [ "dbAdmin" ]})`
