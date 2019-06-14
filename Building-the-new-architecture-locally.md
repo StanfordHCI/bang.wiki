@@ -1,9 +1,10 @@
 ### Getting started
+Aside from running `tsc` each time you pull, you should only need to do the things in this section _once,_ for basic setup purposes.
 
 1. Make sure that you have the repository cloned. If you don't, open up terminal and run 
 `git clone https://github.com/StanfordHCI/bang.git`
 2. Basic branch setup.
-- Switch to the `newarch branch`.
+- Switch to the `newarch` branch.
 - Run `npm install` in the github directory to get all the dependencies. 
 - If you don't have typescript, run `npm i typescript`. 
 - Run `tsc`. **IMPORTANT: You should run `tsc` EVERY TIME YOU `git pull`.** The purpose of `tsc` is to build generated .js files. These files need to be kept up to date with the code in the branch. You can run `tsc` standalone, or use the (Equivalent) alternative: 
@@ -33,31 +34,59 @@ MTURK_NOTIFY_ID - special mturk worker-user for notifications about experiment.
 
 6. Set up MongoDB (ver. 4.0)
 - To set up the MongoDB, install [MongoDB](https://docs.mongodb.com/manual/tutorial/install-mongodb-on-os-x/) on the terminal.
-- Once you're done installing MongoDB, it's time to connect a mongo shell. Open a new tab and run `mongo` on the terminal. 
+- Once you're done installing MongoDB, it's time to connect a mongo shell. Run `mongo` on the terminal. 
 - When you're in the shell, create a [database](https://www.tutorialspoint.com/mongodb/mongodb_create_database.htm)
-- Sample code for adding a user:
+- Sample code for creating a database:
 > `use [name of your database]`
 – then, add a [user](https://docs.mongodb.com/manual/reference/method/db.createUser/) to the database. Make sure you set a simple username and pwd because you'll be using it in your .env file.
 - Sample code for adding a user:
 > `db.createUser({user: "accountUser",pwd: "password",roles: [ "dbAdmin" ]})`
 7. Open your .env file and change the MONGO_URI to `mongodb://user_name:password@localhost/name_of_db_you_created`
 8. Build the front-end interface in production mode by running `npm run build-front.` This will create the built folder.
-9. Then, connect the backend server (port 3001), by running `node built/index.js`
-10. To start the server, run `npm run start-front` (port 3000)
-11. Once you've run the server, you'll need to add keys to the local storage of the page. Right click to inspect the page > Application > Local Storage and add the keys given to you by Mark.
-- Note that to add the keys, you can also use the following in the Console (after inspecting the page):
-> localStorage.SetItem("key", "value");
+
+### Setting up both servers to run locally
+You need to do the steps in this section _each time you run a local experiment_. You will need to have at least 2 terminal windows open per experiment, as you need to be able to run **both a front-end server and a back-end server at the same time.** 
+
+1. Connect the backend server (port 3001), by running `node built/index.js`
+2. To start the server, run `npm run start-front` (port 3000)
+- When you do this, a browser window should automatically open.
+- You should expected this browser window to say `wrong credentials`, because you have not yet added any authorization credentials. This automatically-opened browser is going to be the 'admin control panel' for future experiments, where you can set up and monitor experiments as they run. That's why you need to add the admin authorization for this window.
+3. To give this window admin authorization, you'll need to add keys to the local storage of the page. Right click to inspect the page > Application > Local Storage and add the keys given to you by Mark.
+- Note that to add the keys, type the following in the Console (after inspecting the page):
+> localStorage.SetItem("bang-token", "value");
+> localStorage.SetItem("bang-admin-token", "value");
+- **Note that your bang-admin-token should match the value of ADMIN_TOKEN in your .env!** Otherwise, you will receive an error.
+
+###_Optional:_ Automatically create "fake users" for local experiments
+To test an experiment locally, you will need to create "fake users" so that you can mimic the chatroom and test the interface. You can use a script to assist with this.
+
+1. Open `server/index.ts`.
+2. Find the block of code, currently commented out, that begins with the following:
+```
+*if (process.env.MTURK_MODE === 'off') {
+ for (let i = 0; i < 16; i++ ) {
+```
+3. Uncomment out the code.
+4. Refresh both of your servers so that you can run the code. This creates 16 "fake users" in the database.
+5. Go back to `server/index.ts` and comment the code out again.
+6. Refresh both of your servers again to prevent continuously creating "fake users" that already exist.
 
 ### Running local experiments
-1. Now that you're set up, create a [template](http://localhost:3000/templates).
-2. Once you've created a template, view the saved template in the [batches](http://localhost:3000/templates). 
-3. The [waiting room](http://localhost:3000/waiting) will say that it is waiting on `n` users, depending on the TEAM_SIZE.
-* To fake users, open up a private or incognito window with the url: http://localhost:3000/workerId=XXXX&assignmentId=test. Replace 'XXXX' with tokens ranging from 2001 to 2016. You can check if it is a different user by opening the local storage's bang-token, which should represent the XXXX digit you chose. 
-* Check the waiting room to make sure Bang is recognizing each open window as a different user. 
+NOTE: This section assumes that you have already completed the "Getting Started" and "Setting up both servers to run locally" sections.
+
+1. Now that you're set up, create a [template](http://localhost:3000/templates). This template reflects the kind of experiment that you want to run.
+2. Once you've created a template, create a [batch](http://localhost:3000/templates) with your template. You can choose masked (users will work together again without knowing it) or unmasked (users will be told that they are working with the same team as a previous round).
+3. Now that there is a batch, you need to add users. When you open a tab as a user, the [waiting room](http://localhost:3000/waiting) will say that it is waiting on `n` users, depending on the TEAM_SIZE.
+- There are two ways to add users. If you followed the optional instructions to automatically create 16 users: 
+* Go to the [users](http://localhost:3000/users) tab. Here, you should expect to see a list of 16 users, in a table that presents 16 unique URL's.
+* Open a private/incognito window with each of the URL's displayed in the table. Each time you open a tab, the number of users the waiting room is waiting on should decrease by 1.
+- If you did not follow the optional instructions: 
+*Open up a private or incognito window with the url: `http://localhost:3000/workerId=XXXX&assignmentId=test`. Replace 'XXXX' with tokens ranging from 2001 to 2016. You can check if it is a different user by opening the local storage's bang-token, which should represent the XXXX digit you chose. 
+- Check the waiting room to make sure Bang is recognizing each open window as a different user. 
 4. Once all the users have joined the waiting room, it will prompt each user to begin the task. 
 
 ## Tips
-* If you don't have a built folder or a built/index.js pathway, it is because you haven't run `tsc` or don't have typescript installed. Install typescript by running `npm i typescript`
+* If you don't have a built folder or a built/index.js pathway, it is because you haven't run `tsc` or don't have typescript installed. Install typescript by running `npm i typescript`.
 * If you're seeing _Wrong Credentials_, you may want to check your local storage and see if the keys are correct. 
 * If you're getting a MongoConnection error when you run `node built/index.js`, you're not connected to MongoDB. You may have to check your MONGO_URI and the user you created in the database. 
 * Make sure your ADMIN-TOKEN in the .env folder is **identical** to the bang-admin-token.
