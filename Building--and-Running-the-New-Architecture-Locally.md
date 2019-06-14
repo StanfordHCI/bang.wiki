@@ -59,7 +59,7 @@ You need to do the steps in this section _each time you run a local experiment_.
 > localStorage.SetItem("bang-admin-token", "value");
 - **Note that your bang-admin-token should match the value of ADMIN_TOKEN in your .env!** Otherwise, you will receive an error.
 
-###Optional: Automatically create "fake users" for local experiments
+### Optional: Automatically create "fake users" for local experiments
 To test an experiment locally, you will need to create "fake users" so that you can mimic the chatroom and test the interface. You can use a script to assist with this.
 
 1. Open `server/index.ts`.
