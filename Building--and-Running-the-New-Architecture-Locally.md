@@ -49,9 +49,9 @@ MTURK_NOTIFY_ID - special mturk worker-user for notifications about experiment.
 You need to do the steps in this section _each time you run a local experiment_. You will need to have at least 2 terminal windows open per experiment, as you need to be able to run **both a front-end server and a back-end server at the same time.** 
 
 1. Connect the backend server (port 3001), by running `node built/index.js`
-2. To start the server, run `npm run start-front` (port 3000)
+2. To start the server, run `npm run start-front` (port 3000).
 - When you do this, a browser window should automatically open.
-- You should expected this browser window to say `wrong credentials`, because you have not yet added any authorization credentials. This automatically-opened browser is going to be the 'admin control panel' for future experiments, where you can set up and monitor experiments as they run. That's why you need to add the admin authorization for this window.
+- You should expect this browser window to say `wrong credentials`, because you have not yet added any authorization credentials. This automatically-opened browser is going to be the 'admin control panel' for future experiments, where you can set up and monitor experiments as they run. That's why you need to add the admin authorization for this window.
 3. To give this window admin authorization, you'll need to add keys to the local storage of the page. Right click to inspect the page > Application > Local Storage and add the keys given to you by Mark.
 - Note that to add the keys, type the following in the Console (after inspecting the page):
 > localStorage.SetItem("bang-token", "value");
