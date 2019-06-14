@@ -38,6 +38,7 @@ MTURK_NOTIFY_ID - special mturk worker-user for notifications about experiment.
 - When you're in the shell, create a [database](https://www.tutorialspoint.com/mongodb/mongodb_create_database.htm)
 - Sample code for creating a database:
 > `use [name of your database]`
+
 – then, add a [user](https://docs.mongodb.com/manual/reference/method/db.createUser/) to the database. Make sure you set a simple username and pwd because you'll be using it in your .env file.
 - Sample code for adding a user:
 > `db.createUser({user: "accountUser",pwd: "password",roles: [ "dbAdmin" ]})`
