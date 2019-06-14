@@ -55,6 +55,7 @@ You need to do the steps in this section _each time you run a local experiment_.
 3. To give this window admin authorization, you'll need to add keys to the local storage of the page. Right click to inspect the page > Application > Local Storage and add the keys given to you by Mark.
 - Note that to add the keys, type the following in the Console (after inspecting the page):
 > localStorage.SetItem("bang-token", "value");
+
 > localStorage.SetItem("bang-admin-token", "value");
 - **Note that your bang-admin-token should match the value of ADMIN_TOKEN in your .env!** Otherwise, you will receive an error.
 
