@@ -65,7 +65,7 @@ To test an experiment locally, you will need to create "fake users" so that you 
 1. Open `server/index.ts`.
 2. Find the block of code, currently commented out, that begins with the following:
 ```
-*if (process.env.MTURK_MODE === 'off') {
+*/if (process.env.MTURK_MODE === 'off') {
  for (let i = 0; i < 16; i++ ) {
 ```
 3. Uncomment out the code.
