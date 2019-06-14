@@ -7,7 +7,7 @@ Aside from running `tsc` each time you pull, you should only need to do the thin
 - Switch to the `newarch` branch.
 - Run `npm install` in the github directory to get all the dependencies. 
 - If you don't have typescript, run `npm i typescript`. 
-- Run `tsc`. **IMPORTANT: You should run `tsc` EVERY TIME YOU `git pull`.** The purpose of `tsc` is to build generated .js files. These files need to be kept up to date with the code in the branch. You can run `tsc` standalone, or use the (Equivalent) alternative: 
+- Run `tsc`. **IMPORTANT: You should run `tsc` EVERY TIME YOU `git pull`.** The purpose of `tsc` is to build generated .js files. These files need to be kept up to date with the code in the branch. You can run `tsc` standalone, or use the (equivalent) alternative: 
 > `tsc -p tsconfg.json`
 - You may find that `tsc`'s output hangs after `Watching for file changes.` This does not affect the system, and you can Ctrl+C to exit if it hangs after this line. 
 3. Make sure you're set up to use the [MTurk API](https://docs.aws.amazon.com/AWSMechTurk/latest/AWSMturkAPI/Welcome.html), or otherwise obtain AWS keys. This will be important for getting authentication to launch the task on MTurk. 
