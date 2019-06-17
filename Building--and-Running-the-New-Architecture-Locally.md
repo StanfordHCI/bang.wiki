@@ -1,3 +1,5 @@
+This is for the code in the [newArch](https://github.com/StanfordHCI/bang/tree/newarch) branch. 
+
 ### Getting started
 Aside from running `tsc` each time you pull, you should only need to do the things in this section _once,_ for basic setup purposes.
 
