@@ -14,8 +14,9 @@ Aside from running `tsc` each time you pull, you should only need to do the thin
 > `npx tsc`
 - You may find that `tsc`'s output hangs after `Watching for file changes.` This does not affect the system, and you can Ctrl+C to exit if it hangs after this line. 
 3. Make sure you're set up to use the [MTurk API](https://docs.aws.amazon.com/AWSMechTurk/latest/AWSMturkAPI/Welcome.html), or otherwise obtain AWS keys. This will be important for getting authentication to launch the task on MTurk. 
-4. Create a `.env` document by running `echo >> .env` **The `.env` is important because it sets up the parameters and authentication.** Pay special attention to the `ADMIN_TOKEN` token field; this will be relevant later in the setup process. For your local server, `ADMIN_TOKEN` can be any value.
-5. Open the `.env` document and input the following content: 
+4. Create a `.env` document by running `echo >> .env` **The `.env` is important because it sets up the parameters and authentication.** 
+- Note: Pay special attention to the `ADMIN_TOKEN` token field; this will be relevant later in the setup process. For your local server, `ADMIN_TOKEN` can be any value.
+- Content of env file: 
 
 ```PowerShell
 AWS_ID=YOUR_AWS_MTURK_ID
@@ -34,7 +35,7 @@ HIT_URL=http://localhost:3000/ //front end host
 MTURK_MODE=off/test/prod // DANGEROUS: if 'prod', it uses real mturk account; if no value - sandbox, if 'off' - work without mturk.
 MTURK_NOTIFY_ID - special mturk worker-user for notifications about experiment.
 ```
-6. Set up MongoDB (ver. 4.0)
+5. Set up MongoDB (ver. 4.0)
 - To set up the MongoDB, install [MongoDB](https://docs.mongodb.com/manual/tutorial/install-mongodb-on-os-x/) on the terminal.
 - Once you're done installing MongoDB, it's time to connect a mongo shell. Run `mongo` on the terminal. 
 - When you're in the shell, create a [database](https://www.tutorialspoint.com/mongodb/mongodb_create_database.htm)
@@ -44,8 +45,9 @@ MTURK_NOTIFY_ID - special mturk worker-user for notifications about experiment.
 * then, add a [user](https://docs.mongodb.com/manual/reference/method/db.createUser/) to the database. Make sure you set a simple username and pwd because you'll be using it in your .env file.
 - Sample code for adding a user:
 > `db.createUser({user: "accountUser",pwd: "password",roles: [ "dbAdmin" ]})`
-7. Open your .env file and change the MONGO_URI to `mongodb://user_name:password@localhost/name_of_db_you_created`
-8. Create at least one fake user for authentication.
+- Open your .env file and change the MONGO_URI to `mongodb://user_name:password@localhost/name_of_db_you_created`
+6. Build the front-end interface in production mode by running `npm run build-front.` This will create the built folder.
+7. Create at least one fake user for authentication.
 - The authentication process checks for a bang-token in local storage that matches a user. Thus, your database needs at
 least one user with a token id.
 - Additionally, in order to test an experiment locally, you will need to create "fake users" so that you can mimic the chatroom and test the interface. You can use a script to assist with this.
@@ -60,9 +62,8 @@ least one user with a token id.
 4. Run tsc again, restart the server, and restart production. This creates 16 "fake users" in the mongo database.
 5. Go back to `server/index.ts` and comment the code out again.
 6. Run tsc again, and restart the server to prevent continuously creating "fake users" that already exist.
-9. Build the front-end interface in production mode by running `npm run build-front.` This will create the built folder.
 
-### Setting up both servers to run locally
+### Running locally
 You need to do the steps in this section _each time you run a local experiment_. You will need to have at least 2 terminal windows open per experiment, as you need to be able to run **both a front-end server and a back-end server at the same time.** 
 
 1. Connect the backend server (port 3001), by running `node built/index.js`
