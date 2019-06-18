@@ -1,6 +1,6 @@
 This is for the code in the [newArch](https://github.com/StanfordHCI/bang/tree/newarch) branch. 
 
-#Setup required
+# Setup required
 1. **Authentication keys**
 * When running Bang from production, you will need to set authentication keys for your browser before you are able to access the online interface. Once you add a `bang-admin-token` to your browser, the browser can be viewed in "admin mode." Admin mode enables you to create templates and launch batches.
 * You should ask Mark for the appropriate admin keys.
@@ -11,7 +11,7 @@ This is for the code in the [newArch](https://github.com/StanfordHCI/bang/tree/n
 * Start/view a batch for your experiment: [/batches](https://bang-prod.deliveryweb.ru/batches)
 * View the users in your experiment: [/users](https://bang-prod.deliveryweb.ru/users)
 
-#Switching from Sandbox to Production
+# Switching from Sandbox to Production
 If you want to switch from launching in the sandbox to launching live on MTurk, this should be done via the remote server, as follows:
 1. Log into the server using `ssh`. Ask Mark for credentials.
 2. Navigate to /var/www/bang-prod.deliveryweb.ru.
@@ -21,6 +21,6 @@ If you want to switch from launching in the sandbox to launching live on MTurk, 
 > `su bang-prod`
 > `pm2 restart index`
 
-#What to Expect When You're Expecting (a Launched Task)
+# What to Expect When You're Expecting (a Launched Task)
 1. After a batch is launched, **you may have to wait for a little while before you see the HIT on MTurk.** This is because the HIT is created every 4 minutes, the 00, 04, 08, and so on. (For example: 7:00 PM, 7:04PM, etc.)
 2. **You are only allowed to have one live batch at a time.** Thus, you must either wait for the first batch to finish (or cancel it) before running another, or you will get an error.
