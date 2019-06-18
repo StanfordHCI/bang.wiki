@@ -53,16 +53,16 @@ MTURK_NOTIFY_ID=special mturk worker-user for notifications about experiment.
 least one user with a token id.
 - Additionally, in order to test an experiment locally, you will need to create "fake users" so that you can mimic the chatroom and test the interface. You can use a script to assist with this.
 
-1. Open `server/index.ts`.
-2. Find the block of code, currently commented out, that begins with the following:
+    1. Open `server/index.ts`.
+    2. Find the block of code, currently commented out, that begins with the following:
 ```
 */if (process.env.MTURK_MODE === 'off') {
  for (let i = 0; i < 16; i++ ) {
 ```
-3. Uncomment out the code.
-4. Run tsc again, restart the server, and restart production. This creates 16 "fake users" in the mongo database.
-5. Go back to `server/index.ts` and comment the code out again.
-6. Run tsc again, and restart the server to prevent continuously creating "fake users" that already exist.
+    3. Uncomment out the code.
+    4. Run tsc again, restart the server, and restart production. This creates 16 "fake users" in the mongo database.
+    5. Go back to `server/index.ts` and comment the code out again.
+    6. Run tsc again, and restart the server to prevent continuously creating "fake users" that already exist.
 
 ### Running locally
 You need to do the steps in this section _each time you run a local experiment_. You will need to have at least 2 terminal windows open per experiment, as you need to be able to run **both a front-end server and a back-end server at the same time.** 
