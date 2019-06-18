@@ -7,9 +7,9 @@ This is for the code in the [newArch](https://github.com/StanfordHCI/bang/tree/n
 
 2. **Important endpoints**
 * All of the endpoints are based on the production [website](https://bang-prod.deliveryweb.ru). From here, you will be able to run your experiments! The following endpoints are important, and will allow you to...
-* Make a template for an experiment: [/templates](https://bang-prod.deliveryweb.ru/templates)
-* Start/view a batch for your experiment: [/batches](https://bang-prod.deliveryweb.ru/batches)
-* View the users in your experiment: [/users](https://bang-prod.deliveryweb.ru/users)
+* _Make a template for an experiment_: [/templates](https://bang-prod.deliveryweb.ru/templates)
+* _Start/view a batch for your experiment_: [/batches](https://bang-prod.deliveryweb.ru/batches)
+* _View the users in your experiment_: [/users](https://bang-prod.deliveryweb.ru/users)
 
 # Switching from Sandbox to Production
 If you want to switch from launching in the sandbox to launching live on MTurk, this should be done via the remote server, as follows:
