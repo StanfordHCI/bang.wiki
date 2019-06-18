@@ -85,6 +85,7 @@ NOTE: This section assumes that you have already completed the "Getting Started"
 * Open a private/incognito window with each of the URL's displayed in the table. Each time you open a tab, the number of users the waiting room is waiting on should decrease by 1.
 - **If you did not follow the optional instructions**: 
 * Open up a private or incognito window with the url: `http://localhost:3000/workerId=XXXX&assignmentId=test`. Replace 'XXXX' with tokens ranging from 2001 to 2016. You can check if it is a different user by opening the local storage's bang-token, which should represent the XXXX digit you chose. 
+- **if you see a blank screen, it's very likely that you did not open a private/incognito browser. If you open the url on a browser that has the authentication token, you will be in "admin" mode and will not be able to see the task.**
 - Check the waiting room to make sure Bang is recognizing each open window as a different user. 
 4. Once all the users have joined the waiting room, it will prompt each user to begin the task. 
 
@@ -98,6 +99,7 @@ NOTE: This section assumes that you have already completed the "Getting Started"
 * If you're seeing _Wrong Credentials_, you may want to check your local storage and see if the keys are correct. Also make sure your bang-token matches the token of a user in the mongo db. 
 * If you're getting a MongoConnection error when you run `node built/index.js`, you're not connected to MongoDB. You may have to check your MONGO_URI and the user you created in the database. 
 * Make sure your ADMIN-TOKEN in the .env folder is **identical** to the bang-admin-token.
+* If you have "fake users," you should open them on an incognito window.
 
 ***
 
