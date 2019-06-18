@@ -16,7 +16,7 @@ If you want to switch from launching in the sandbox to launching live on MTurk, 
 1. Log into the server using `ssh`. Ask Mark for credentials.
 2. Navigate to /var/www/bang-prod.deliveryweb.ru.
 3. Open the file called `env`.
-4. Change the setting `MTURK_MODE` to *test* if you want to launch to sandbox, and to *on* if you want to launch live in MTurk.
+4. Change the setting `MTURK_MODE` to *test* if you want to launch to sandbox, and to *prod* if you want to launch live in MTurk.
 5. Once done editing, run the following commands to save the new env:
 > `su bang-prod`
 > `pm2 restart index`
