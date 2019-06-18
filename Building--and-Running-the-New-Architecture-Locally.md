@@ -54,11 +54,7 @@ least one user with a token id.
 - Additionally, in order to test an experiment locally, you will need to create "fake users" so that you can mimic the chatroom and test the interface. You can use a script to assist with this.
 
     1. Open `server/index.ts`.
-    2. Find the block of code, currently commented out, that begins with the following:
-```
-*/if (process.env.MTURK_MODE === 'off') {
- for (let i = 0; i < 16; i++ ) {
-```
+    2. Find the block of code, currently commented out, that begins with ``if (process.env.MTURK_MODE === 'off)``
     3. Uncomment out the code.
     4. Run tsc again, restart the server, and restart production. This creates 16 "fake users" in the mongo database.
     5. Go back to `server/index.ts` and comment the code out again.
@@ -95,11 +91,11 @@ NOTE: This section assumes that you have already completed the "Getting Started"
 ## What's the token for?
 * The tokens are used to identify which user is currently accessing the platform and determines what the user can have access to. 
 * `bang-admin-token` allows you administrative access, which means you can create templates, add batches, and view the fake users.
-* `bang-token` creates a user that will be re-directed to the waiting room. Once there are enough users, they will join a batch and do the experiment.
+* `bang-token` connects you to a user that will be re-directed to the waiting room. Once there are enough users, they will join a batch and do the experiment.
 
 ## Tips
 * If you don't have a built folder or a built/index.js pathway, it is because you haven't run `tsc` or don't have typescript installed. Install typescript by running `npm i typescript`.
-* If you're seeing _Wrong Credentials_, you may want to check your local storage and see if the keys are correct. 
+* If you're seeing _Wrong Credentials_, you may want to check your local storage and see if the keys are correct. Also make sure your bang-token matches the token of a user in the mongo db. 
 * If you're getting a MongoConnection error when you run `node built/index.js`, you're not connected to MongoDB. You may have to check your MONGO_URI and the user you created in the database. 
 * Make sure your ADMIN-TOKEN in the .env folder is **identical** to the bang-admin-token.
 
