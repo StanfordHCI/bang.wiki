@@ -91,6 +91,11 @@ NOTE: This section assumes that you have already completed the "Getting Started"
 - Check the waiting room to make sure Bang is recognizing each open window as a different user. 
 4. Once all the users have joined the waiting room, it will prompt each user to begin the task. 
 
+## What's the token for?
+* The tokens are used to identify which user is currently accessing the platform and determines what the user can have access to. 
+* `bang-admin-token` allows you administrative access, which means you can create templates, add batches, and view the fake users.
+* `bang-token` creates a user that will be re-directed to the waiting room. Once there are enough users, they will join a batch and do the experiment.
+
 ## Tips
 * If you don't have a built folder or a built/index.js pathway, it is because you haven't run `tsc` or don't have typescript installed. Install typescript by running `npm i typescript`.
 * If you're seeing _Wrong Credentials_, you may want to check your local storage and see if the keys are correct. 
