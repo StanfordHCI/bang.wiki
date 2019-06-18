@@ -8,7 +8,7 @@ There are three important endpoints for accessing the Bang architecture. They ar
 
 # When do we use each of these endpoints?
 Use **local bang** if you are:
-* setting up for the first time and want to know what Bang looks and feels like;
+* setting up for the first time and want to know what Bang looks and feels like (to learn how to set up, please follow the instructions on [this document](https://github.com/StanfordHCI/bang/wiki/%5BNewArch%5D-Building-and-Running-the-New-Architecture-Locally)!);
 * testing a new feature that you are building for Bang;
 * field testing a new experiment with "fake users."
 
