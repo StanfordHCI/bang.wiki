@@ -23,18 +23,18 @@ Aside from running `tsc` each time you pull, you should only need to do the thin
 AWS_ID=YOUR_AWS_MTURK_ID
 AWS_KEY=YOUR_AWS_MTURK_KEY
 TEAM_SIZE=2
-NODE_ENV=development/production //var for setup front build and etc, not for mturk
-API_HOST=http://localhost:3001/ //server host
+NODE_ENV=development/production [var for setup front build and etc, not for mturk]
+API_HOST=http://localhost:3001/ [server host]
 MONGO_URI=[see next step]
 ADMIN_TOKEN=your admin token
 TEST_WILL_BANG_QUAL=will bang qual id from mturk
 TEST_HAS_BANGED_QUAL=has banged qual id from mturk
 PROD_WILL_BANG_QUAL=will bang qual id from mturk
 PROD_HAS_BANGED_QUAL=has banged qual id from mturk
-MTURK_FRAME=ON/OFF //OFF - launch experiment without main HIT, just with site; if ON - inside mturk frame, with main HIT.
-HIT_URL=http://localhost:3000/ //front end host
-MTURK_MODE=off/test/prod // DANGEROUS: if 'prod', it uses real mturk account; if no value - sandbox, if 'off' - work without mturk.
-MTURK_NOTIFY_ID - special mturk worker-user for notifications about experiment.
+MTURK_FRAME=ON/OFF [OFF = launch experiment without main HIT, just with site; ON = inside mturk frame, with main HIT.]
+HIT_URL=http://localhost:3000/ [front end host]
+MTURK_MODE=off/test/prod [DANGEROUS: if 'prod', it uses real mturk account; if no value - sandbox, if 'off' - work without mturk.]
+MTURK_NOTIFY_ID=special mturk worker-user for notifications about experiment.
 ```
 5. Set up MongoDB (ver. 4.0)
 - To set up the MongoDB, install [MongoDB](https://docs.mongodb.com/manual/tutorial/install-mongodb-on-os-x/) on the terminal.
