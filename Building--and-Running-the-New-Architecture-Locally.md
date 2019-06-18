@@ -9,11 +9,12 @@ Aside from running `tsc` each time you pull, you should only need to do the thin
 - Switch to the `newarch` branch.
 - Run `npm install` in the github directory to get all the dependencies. 
 - If you don't have typescript, run `npm i typescript`. 
-- Run `tsc`. **IMPORTANT: You should run `tsc` EVERY TIME YOU `git pull`.** The purpose of `tsc` is to build generated .js files. These files need to be kept up to date with the code in the branch. You can run `tsc` standalone, or use the (equivalent) alternative: 
+- Run `tsc`. **IMPORTANT: You should run `tsc` EVERY TIME you update server code INCLUDING `git pull`.** The purpose of `tsc` is to build generated .js files, which you run when you launch the server. You can run `tsc` standalone, or use the (equivalent) alternatives: 
 > `tsc -p tsconfg.json`
+> `npx tsc`
 - You may find that `tsc`'s output hangs after `Watching for file changes.` This does not affect the system, and you can Ctrl+C to exit if it hangs after this line. 
 3. Make sure you're set up to use the [MTurk API](https://docs.aws.amazon.com/AWSMechTurk/latest/AWSMturkAPI/Welcome.html), or otherwise obtain AWS keys. This will be important for getting authentication to launch the task on MTurk. 
-4. Create a `.env` document by running `echo >> .env` **The `.env` is important because it sets up the parameters and authentication.** Pay special attention to the `ADMIN_TOKEN` token field; this will be relevant later in the setup process.
+4. Create a `.env` document by running `echo >> .env` **The `.env` is important because it sets up the parameters and authentication.** Pay special attention to the `ADMIN_TOKEN` token field; this will be relevant later in the setup process. For your local server, `ADMIN_TOKEN` can be any value.
 5. Open the `.env` document and input the following content: 
 
 ```PowerShell
@@ -21,19 +22,18 @@ AWS_ID=YOUR_AWS_MTURK_ID
 AWS_KEY=YOUR_AWS_MTURK_KEY
 TEAM_SIZE=2
 NODE_ENV=development/production //var for setup front build and etc, not for mturk
-API_HOST=your host
-MONGO_URI=your mongo connect uri
+API_HOST=http://localhost:3001/ //server host
+MONGO_URI=[see next step]
 ADMIN_TOKEN=your admin token
 TEST_WILL_BANG_QUAL=will bang qual id from mturk
 TEST_HAS_BANGED_QUAL=has banged qual id from mturk
 PROD_WILL_BANG_QUAL=will bang qual id from mturk
 PROD_HAS_BANGED_QUAL=has banged qual id from mturk
 MTURK_FRAME=ON/OFF //OFF - launch experiment without main HIT, just with site; if ON - inside mturk frame, with main HIT.
-HIT_URL=http://localhost:3000/ or https://bang-dev.deliveryweb.ru/, url for mturk mail when FRAME=OFF
-MTURK_MODE=off/test/prod ; DANGEROUS: if 'prod', it uses real mturk account; if no - sandbox, if 'off' - work without mturk.
+HIT_URL=http://localhost:3000/ //front end host
+MTURK_MODE=off/test/prod // DANGEROUS: if 'prod', it uses real mturk account; if no value - sandbox, if 'off' - work without mturk.
 MTURK_NOTIFY_ID - special mturk worker-user for notifications about experiment.
 ```
-
 6. Set up MongoDB (ver. 4.0)
 - To set up the MongoDB, install [MongoDB](https://docs.mongodb.com/manual/tutorial/install-mongodb-on-os-x/) on the terminal.
 - Once you're done installing MongoDB, it's time to connect a mongo shell. Run `mongo` on the terminal. 
@@ -45,7 +45,22 @@ MTURK_NOTIFY_ID - special mturk worker-user for notifications about experiment.
 - Sample code for adding a user:
 > `db.createUser({user: "accountUser",pwd: "password",roles: [ "dbAdmin" ]})`
 7. Open your .env file and change the MONGO_URI to `mongodb://user_name:password@localhost/name_of_db_you_created`
-8. Build the front-end interface in production mode by running `npm run build-front.` This will create the built folder.
+8. Create at least one fake user for authentication.
+- The authentication process checks for a bang-token in local storage that matches a user. Thus, your database needs at
+least one user with a token id.
+- Additionally, in order to test an experiment locally, you will need to create "fake users" so that you can mimic the chatroom and test the interface. You can use a script to assist with this.
+
+1. Open `server/index.ts`.
+2. Find the block of code, currently commented out, that begins with the following:
+```
+*/if (process.env.MTURK_MODE === 'off') {
+ for (let i = 0; i < 16; i++ ) {
+```
+3. Uncomment out the code.
+4. Run tsc again, restart the server, and restart production. This creates 16 "fake users" in the mongo database.
+5. Go back to `server/index.ts` and comment the code out again.
+6. Run tsc again, and restart the server to prevent continuously creating "fake users" that already exist.
+9. Build the front-end interface in production mode by running `npm run build-front.` This will create the built folder.
 
 ### Setting up both servers to run locally
 You need to do the steps in this section _each time you run a local experiment_. You will need to have at least 2 terminal windows open per experiment, as you need to be able to run **both a front-end server and a back-end server at the same time.** 
@@ -57,23 +72,9 @@ You need to do the steps in this section _each time you run a local experiment_.
 3. To give this window admin authorization, you'll need to add keys to the local storage of the page. Right click to inspect the page > Application > Local Storage and add the keys given to you by Mark.
 - Note that to add the keys, type the following in the Console (after inspecting the page):
 > localStorage.setItem("bang-token", "value");
-
+If you used the default code to create 16 dummy users, a bang value between 2001 and 2016 will work.
 > localStorage.setItem("bang-admin-token", "value");
 - **Note that your bang-admin-token should match the value of ADMIN_TOKEN in your .env!** Otherwise, you will receive an error.
-
-### Optional: Automatically create "fake users" for local experiments
-To test an experiment locally, you will need to create "fake users" so that you can mimic the chatroom and test the interface. You can use a script to assist with this.
-
-1. Open `server/index.ts`.
-2. Find the block of code, currently commented out, that begins with the following:
-```
-*/if (process.env.MTURK_MODE === 'off') {
- for (let i = 0; i < 16; i++ ) {
-```
-3. Uncomment out the code.
-4. Refresh both of your servers so that you can run the code. This creates 16 "fake users" in the database.
-5. Go back to `server/index.ts` and comment the code out again.
-6. Refresh both of your servers again to prevent continuously creating "fake users" that already exist.
 
 ### Running local experiments
 NOTE: This section assumes that you have already completed the "Getting Started" and "Setting up both servers to run locally" sections.
