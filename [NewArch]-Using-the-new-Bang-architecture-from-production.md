@@ -12,6 +12,11 @@ This is for the code in the [newArch](https://github.com/StanfordHCI/bang/tree/n
 * _View the users in your experiment_: [/users](https://bang-prod.deliveryweb.ru/users)
 
 # Switching from Sandbox to Production
+
+## Way 1: Using bang-dev.deliveryweb.ru (Recommended)
+Instead of using `bang-prod`, launch the task on [bang-dev.deliveryweb.ru](bang-dev.deliveryweb.ru). Here, do the same steps as you would on `bang-prod`. You may need to ask for a new admin key.
+
+## Way 2: Switch bang-prod from live to sandbox
 If you want to switch from launching in the sandbox to launching live on MTurk, this should be done via the remote server, as follows:
 1. Log into the server using `ssh`. Ask Mark for credentials.
 2. Navigate to /var/www/bang-prod.deliveryweb.ru.
