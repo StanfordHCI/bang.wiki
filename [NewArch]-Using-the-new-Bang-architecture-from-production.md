@@ -21,6 +21,11 @@ If you want to switch from launching in the sandbox to launching live on MTurk, 
 > `su bang-prod`
 > `pm2 restart index`
 
+# To View Logs as A Batch Runs
+After logging into the bang server (`ssh`ing into the remote):
+>`su bang-prod`
+>`pm2 logs`
+
 # What to Expect When You're Expecting (a Launched Task)
 1. After a batch is launched, **you may have to wait for a little while before you see the HIT on MTurk.** This is because the HIT is created every 4 minutes, the 00, 04, 08, and so on. (For example: 7:00 PM, 7:04PM, etc.)
 2. **You are only allowed to have one live batch at a time.** Thus, you must either wait for the first batch to finish (or cancel it) before running another, or you will get an error.
