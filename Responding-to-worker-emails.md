@@ -9,3 +9,14 @@
 
 ## Providing bonuses
 Use the bonus sheet (to be linked) to check if the person has received a bonus before, and assign a bonus hit to the worker. Copy the provided bonus hit information into your response email.
+
+## Email Template
+```
+Hi [NAME],
+
+We are so sorry for the inconvenience. Unfortunately, we’re experiencing unanticipated technical difficulties with the Bang HIT. 
+
+You will be compensated for your time in the waiting period. Please refer to Stanford HCI’s “HIT to replay workers.”
+
+```
+
