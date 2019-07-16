@@ -8,8 +8,8 @@ This is for the code in the [newArch](https://github.com/StanfordHCI/bang/tree/n
 2. **Important endpoints**
 * All of the endpoints are based on the production [website](https://bang-prod.deliveryweb.ru). From here, you will be able to run your experiments! The following endpoints are important, and will allow you to...
 * _Make a survey for the template_: [/surveys](https://bang-prod.deliveryweb.ru/surveys)
-- Note that surveys created in prod will be stored on the server and not accessible via the local or dev endpoints unless you transfer manually or via JSON upload (recommended)
-- vice versa applies if you develop surveys on local or dev endpoints.
+Note that surveys created in prod will be stored on the server and not accessible via the local or dev endpoints unless you transfer manually or via JSON upload (recommended)
+vice versa applies if you develop surveys on local or dev endpoints.
 * _Make a template for an experiment_: [/templates](https://bang-prod.deliveryweb.ru/templates)
 * _Start/view a batch for your experiment_: [/batches](https://bang-prod.deliveryweb.ru/batches)
 * _View the users in your experiment_: [/users](https://bang-prod.deliveryweb.ru/users)
