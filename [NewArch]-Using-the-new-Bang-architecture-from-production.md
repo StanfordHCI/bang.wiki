@@ -2,11 +2,14 @@ This is for the code in the [newArch](https://github.com/StanfordHCI/bang/tree/n
 
 # Setup required
 1. **Authentication keys**
-* When running Bang from production, you will need to set authentication keys for your browser before you are able to access the online interface. Once you add a `bang-admin-token` to your browser, the browser can be viewed in "admin mode." Admin mode enables you to create templates and launch batches.
-* You should ask Mark for the appropriate admin keys.
+* When running Bang from production, you will need to set authentication keys for your browser before you are able to access the online interface. Adding the `bang-admin-token` to your browser is the same as when you set up your local access keys. Afterward, the browser can be viewed in "admin mode." Admin mode enables you to create templates and launch batches.
+* You should ask Mark or Arkadiy for the appropriate admin keys.
 
 2. **Important endpoints**
 * All of the endpoints are based on the production [website](https://bang-prod.deliveryweb.ru). From here, you will be able to run your experiments! The following endpoints are important, and will allow you to...
+* _Make a survey for the template_: [/surveys](https://bang-prod.deliveryweb.ru/surveys)
+- Note that surveys created in prod will be stored on the server and not accessible via the local or dev endpoints unless you transfer manually or via JSON upload (recommended)
+- vice versa applies if you develop surveys on local or dev endpoints.
 * _Make a template for an experiment_: [/templates](https://bang-prod.deliveryweb.ru/templates)
 * _Start/view a batch for your experiment_: [/batches](https://bang-prod.deliveryweb.ru/batches)
 * _View the users in your experiment_: [/users](https://bang-prod.deliveryweb.ru/users)
@@ -14,7 +17,7 @@ This is for the code in the [newArch](https://github.com/StanfordHCI/bang/tree/n
 # Switching from Sandbox to Production
 
 ## Way 1: Using bang-dev.deliveryweb.ru (Recommended)
-Instead of using `bang-prod`, launch the task on [bang-dev.deliveryweb.ru](bang-dev.deliveryweb.ru). Here, do the same steps as you would on `bang-prod`. You may need to ask for a new admin key.
+Instead of using `bang-prod`, launch the task on [bang-dev.deliveryweb.ru](bang-dev.deliveryweb.ru). Here, do the same steps as you would on `bang-prod`. You may need to ask for a new admin key. Testing batches using the dev endpoint is recommended prior to running live on prod.
 
 ## Way 2: Switch bang-prod from live to sandbox
 If you want to switch from launching in the sandbox to launching live on MTurk, this should be done via the remote server, as follows:
