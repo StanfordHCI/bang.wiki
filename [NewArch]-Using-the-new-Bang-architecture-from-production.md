@@ -2,8 +2,11 @@ This is for the code in the [newArch](https://github.com/StanfordHCI/bang/tree/n
 
 # Setup required
 1. **Authentication keys**
-* When running Bang from production, you will need to set authentication keys for your browser before you are able to access the online interface. Adding the `bang-admin-token` to your browser is the same as when you set up your local access keys. Afterward, the browser can be viewed in "admin mode." Admin mode enables you to create templates and launch batches.
-* You should ask Mark or Arkadiy for the appropriate admin keys.
+* When running Bang from production, you will need to set authentication keys for your browser before you are able to access the online interface. Adding the `bang-admin-token` to your browser is the same as when you set up your local access keys.  
+- Type the following in the Browser Dev Console (In Chrome, you can get to this via: View -> Developer -> Inspect Elements):
+> localStorage.setItem("bang-token", "value");
+> localStorage.setItem("bang-admin-token", "value");
+* You need to ask Mark or Arkadiy for the appropriate admin key values.
 
 2. **Important endpoints**
 * All of the endpoints are based on the production [website](https://bang-prod.deliveryweb.ru). From here, you will be able to run your experiments! The following endpoints are important, and will allow you to...
