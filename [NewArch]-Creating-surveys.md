@@ -8,7 +8,10 @@ This is a WIP document for creating surveys using the code in the [newArch](http
 2. Survey Properties (if confused, check if this document is up to date):
 - Choose file: option to upload JSON object to autofill survey
 - Question: question to be displayed. You can add tags to this to create dynamic questions:
-- insert name of users from the previous task round by adding the following tags (currently only includes survey partners, not current user):
+- insert name of users from the previous task round by adding the following tags (includes survey partners and current user's own name):
+
+> `user_own_name`
+
 > `team_partner_1`
 
 > `team_partner_2`
