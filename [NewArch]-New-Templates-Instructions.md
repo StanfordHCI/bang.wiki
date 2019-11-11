@@ -62,14 +62,14 @@ Option3 (selected)
 
 Score = 2 + 3 = 5
 
-1. Highest score
+1. Highest score.
 A round with maximum (score1 + score2 + ... + scoreN) / N is returned where N is the number of people in the team
-2. Lowest score
+2. Lowest score.
 A round with minimal (score1 + score2 + ... + scoreN) / N is returned
-3. Closest to average
+3. Closest to average.
 A round with the score closest to average expected score is returned. 
 Average expected score equals the score which we would receive, if in every received survey the middle option was selected
-4. Random
+4. Random.
 Returns random round from 1 to n - 1, where n = number of rounds
 
 ## Reconvene worst
