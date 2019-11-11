@@ -1,3 +1,10 @@
+# How to run a test batch?
+1. Add a batch with necessary configuration
+2. Open a new tab in incognito mode
+3. Press 'Test Batch' button
+4. If batch did not start, open some more tabs and join the batch from them.
+5. Check already opened tabs, maybe batch is already running in them
+
 # Current template features
 ## Single/Multi Team switch
 ### Single Team Batches
