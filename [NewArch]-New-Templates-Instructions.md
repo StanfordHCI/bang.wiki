@@ -14,8 +14,11 @@ Just regular old batches
 
 ## Pinned content
 Messages that will be pinned at the top of the chat during round.
+
 Text - text that will be displayed on the top of the chat
+
 HTML content(optional) - content that will be displayed after clicking on the Text
+
 There may be several messages on the round
 
 ## In-round poll 
@@ -38,19 +41,30 @@ In development
 
 ## Best round functions
 Calculated by the results of the midsurveys (only select questions). 
+
 For example:
+
 Question1:
+
 Option1
+
 Option2 (selected)
+
 Option3
 
 Question2:
+
 Option1
+
 Option2
+
 Option3 (selected)
+
 Score = 2 + 3 = 5
+
 1. Highest score
 A round with maximum (score1 + score2 + ... + scoreN) / N is returned
+
 where N is the number of people in the team
 2. Lowest score
 A round with minimal (score1 + score2 + ... + scoreN) / N is returned
