@@ -63,9 +63,7 @@ Option3 (selected)
 Score = 2 + 3 = 5
 
 1. Highest score
-A round with maximum (score1 + score2 + ... + scoreN) / N is returned
-
-where N is the number of people in the team
+A round with maximum (score1 + score2 + ... + scoreN) / N is returned where N is the number of people in the team
 2. Lowest score
 A round with minimal (score1 + score2 + ... + scoreN) / N is returned
 3. Closest to average
