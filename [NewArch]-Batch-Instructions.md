@@ -46,6 +46,19 @@ In development
 
 # Current Batch features
 
+## Gender avatar
+If prepresurvey (the one before the batch) has a question:
+
+"What is your gender?"
+
+1. Male
+
+2. Female
+
+3. Prefer not to say
+
+After answering it, user avatar will be gender-based
+
 ## Best round functions
 Calculated by the results of the midsurveys (only select questions). 
 
