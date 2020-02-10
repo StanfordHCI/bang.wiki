@@ -4,8 +4,8 @@
 2. Create a file in `~/.ssh` called `config` and put the following text in it. (this example will set up the bang server)
 ```powershell
 Host bang
-    HostName c01.dmorina.com
-    User ubuntu
+    HostName bang.stanford.edu
+    User root
 ```
 
 Now you can log in with `ssh bang` or `mosh bang` and you can move files with `scp bang:file destination`
