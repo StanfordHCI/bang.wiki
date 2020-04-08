@@ -9,7 +9,7 @@ Aside from running `tsc` each time you pull, you should only need to do the thin
 - Switch to the `newarch` branch.
 - Run `npm install` in the github directory to get all the dependencies. 
 - If you don't have typescript, run `npm i typescript`. 
-- Run `tsc`. **IMPORTANT: You should run `tsc` EVERY TIME you update server code INCLUDING `git pull`.** The purpose of `tsc` is to build generated .js files, which you run when you launch the server. You can run `tsc` standalone, or use the (equivalent) alternatives if the standalone is : 
+- Run `tsc` which will watch for changes to typescript files and compile them into javascript. **IMPORTANT: You should run `tsc` EVERY TIME you update server code INCLUDING `git pull`.** The purpose of `tsc` is to build generated .js files, which you run when you launch the server. You can run `tsc` standalone, or use the (equivalent) alternatives if the standalone is: 
 > `tsc -p tsconfg.json`
 
 > `npx tsc`
