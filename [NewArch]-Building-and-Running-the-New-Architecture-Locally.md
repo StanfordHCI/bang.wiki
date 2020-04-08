@@ -38,7 +38,7 @@ MTURK_MODE=off/test/prod [DANGEROUS: if 'prod', it uses real mturk account; if n
 MTURK_NOTIFY_ID=special mturk worker-user for notifications about experiment.
 ```
 Explanation of .env variables:
-- `will bang` and `has banged` qual id's are used to communicate with the AWK Mturk API, request those from dev team
+- `will bang` and `has banged` qual id's are used to communicate with the AWS Mturk API, request those from dev team
 - The `HIT_URL` is where the front-end is going to be displaying, usually it is localhost:3000 for local testing. The .env on the actual server has the `HIT_URL` value as the actual link (bang-prod.deliveryweb.ru) so all the MTurkers see.
 - Keep `MTURK_FRAME=off` for your .env, this is legacy stuff
 - The `MTURK_MODE` is the mode in which the app runs. If it's off, the app is not going to care about MTurk id's. You want it to be off when you create fake users since you don't have actual MTurk id's. You want it to be test when you want to test it using the sandbox mode (See AWS setup above), and finally, you want it to be on for the production when the app will be dealing with real MTurk id's.
