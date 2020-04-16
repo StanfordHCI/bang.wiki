@@ -3,7 +3,7 @@ This page describes the new Bang architecture, which is contained on the `newarc
 # Endpoint Overview
 There are three important endpoints for accessing the Bang architecture. They are as follows:
 1. Running Bang locally;
-2. Accessing the production UI, on [https://bang-prod.deliveryweb.ru](https://bang-prod.deliveryweb.ru/batches)
+2. Accessing the production UI, on [https://bang.stanford.edu/](https://bang.stanford.edu/)
 3. Using `ssh` to get to the remote server.
 
 # When do we use each of these endpoints?
